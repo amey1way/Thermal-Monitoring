@@ -1,0 +1,39 @@
+const int tempPin = A0;     
+const int led1 = 7;         
+const int led2 = 9;         
+const float threshold = 25.5; 
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+  Serial.begin(9600);       
+}
+
+void loop() {
+  int analogValue = analogRead(tempPin);
+
+  
+  float voltage = analogValue * (5.0 / 1023.0);
+  float tempC = voltage * 100;
+
+  //Serial.println(tempC);
+
+  Serial.println(tempC);
+
+  digitalWrite(led1, HIGH);
+
+  if (tempC > threshold) {
+    digitalWrite(led1, LOW);   
+    digitalWrite(led2, HIGH);  
+    delay(250);
+    digitalWrite(led2, LOW);
+    delay(250);
+  } else {
+   // digitalWrite(led1, HIGH); 
+    digitalWrite(led2, LOW);   
+    delay(250);               
+  }
+}
+
+
+  
